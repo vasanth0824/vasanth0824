@@ -100,7 +100,11 @@ const addToCart = asyncHandler(async (req, res) => {
     throw new Error("Property not found");
   }
 
-  if (user.cart.includes(property._id)) {
+  // Prevent duplicate entries – compare ObjectId values, not references
+  const alreadyInCart = user.cart.some(
+    (id) => id.toString() === property._id.toString()
+  );
+  if (alreadyInCart) {
     res.status(400);
     throw new Error("Property already in cart");
   }

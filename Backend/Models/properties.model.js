@@ -139,10 +139,6 @@ propertySchema.pre("save", async function (next) {
     if (!this.overview) {
       this.overview = `${this.bhk} BHK ${this.type} for ${this.saleOrRent} in ${this.location}`;
     }
-
-    if (!this.dimensions) {
-      this.dimensions = `${this.bhk} BHK`;
-    }
     next();
   } catch (error) {
     next(error);
